@@ -1,0 +1,558 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#faf9f6" />
+  <title>Unlock Yours — Withinly</title>
+  <meta name="description" content="Tell us a little about you. Yours will be prepared individually and delivered within 12 hours." />
+  <meta name="author" content="Withinly" />
+  <meta name="robots" content="index, follow, max-image-preview:large" />
+  <link rel="canonical" href="https://withinly.co/unlock.html" />
+  <link rel="icon" type="image/svg+xml" href="favicon withinly.svg" />
+
+  <!-- Open Graph -->
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Withinly" />
+  <meta property="og:title" content="Unlock Yours — Withinly" />
+  <meta property="og:description" content="Tell us a little about you. Yours will be prepared individually and delivered within 12 hours." />
+  <meta property="og:url" content="https://withinly.co/unlock.html" />
+  <meta property="og:image" content="https://withinly.co/og-image.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:locale" content="en_US" />
+
+  <!-- Twitter -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:site" content="@WithinlyCO" />
+  <meta name="twitter:title" content="Unlock Yours — Withinly" />
+  <meta name="twitter:description" content="Tell us a little about you. Yours will be prepared individually and delivered within 12 hours." />
+  <meta name="twitter:image" content="https://withinly.co/og-image.png" />
+  <style>
+    /* ─── FONTS ─────────────────────────────────────── */
+    @font-face {
+      font-family: 'Instrument Serif';
+      src: url('InstrumentSerif-Regular.ttf') format('truetype');
+      font-weight: 400; font-style: normal; font-display: swap;
+    }
+    @font-face {
+      font-family: 'Instrument Serif';
+      src: url('InstrumentSerif-Italic.ttf') format('truetype');
+      font-weight: 400; font-style: italic; font-display: swap;
+    }
+    @font-face {
+      font-family: 'FFF Acid Grotesk';
+      src: url('FFF-AcidGrotesk-UltraLight-TRIAL.otf') format('opentype');
+      font-weight: 100; font-style: normal; font-display: swap;
+    }
+    @font-face {
+      font-family: 'FFF Acid Grotesk';
+      src: url('FFF-AcidGrotesk-ExtraLight-TRIAL.otf') format('opentype');
+      font-weight: 200; font-style: normal; font-display: swap;
+    }
+    @font-face {
+      font-family: 'FFF Acid Grotesk';
+      src: url('FFF-AcidGrotesk-Normal-TRIAL.otf') format('opentype');
+      font-weight: 400; font-style: normal; font-display: swap;
+    }
+    @font-face {
+      font-family: 'FFF Acid Grotesk';
+      src: url('FFF-AcidGrotesk-Medium-TRIAL.otf') format('opentype');
+      font-weight: 500; font-style: normal; font-display: swap;
+    }
+
+    /* ─── TOKENS ─────────────────────────────────────── */
+    :root {
+      --bg:#faf9f6; --bg-tint:#f4f2ec;
+      --ink:#14130f; --ink-soft:#34322c; --ink-muted:#6c685f; --ink-faint:#a39e93;
+      --line:#e6e2d8; --line-soft:#efece3;
+      --serif:'Instrument Serif',Georgia,serif;
+      --sans:'FFF Acid Grotesk',-apple-system,BlinkMacSystemFont,sans-serif;
+      --ease:cubic-bezier(.22,.61,.36,1);
+    }
+
+    /* ─── RESET ──────────────────────────────────────── */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { -webkit-text-size-adjust: 100%; }
+    body {
+      background: var(--bg); color: var(--ink);
+      font-family: var(--sans); font-weight: 200;
+      -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale;
+      overflow-x: hidden; text-rendering: optimizeLegibility;
+    }
+    ::selection { background: var(--ink); color: var(--bg); }
+
+    .grain {
+      position: fixed; inset: 0; z-index: 1; pointer-events: none;
+      opacity: .035; mix-blend-mode: multiply;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    }
+
+    /* ─── NAVBAR ─────────────────────────────────────── */
+    .navbar {
+      position: fixed; top: 18px; left: 18px; right: 18px; z-index: 100;
+      background: rgba(250,249,246,0.6);
+      backdrop-filter: blur(18px) saturate(160%); -webkit-backdrop-filter: blur(18px) saturate(160%);
+      border: 1px solid rgba(20,19,15,0.06); border-radius: 100px;
+      transition: background .4s var(--ease), box-shadow .4s var(--ease), border-color .4s var(--ease);
+    }
+    .navbar.scrolled { background: rgba(250,249,246,0.82); box-shadow: 0 8px 30px rgba(20,19,15,0.05); border-color: rgba(20,19,15,0.08); }
+    .navbar-inner { display: flex; align-items: center; justify-content: space-between; padding: 13px 14px 13px 22px; }
+    .navbar-logo img { height: 48px; width: auto; display: block; }
+    .navbar-contact {
+      position: relative;
+      font-family: var(--sans); font-weight: 400;
+      font-size: 11px; letter-spacing: 0.22em; text-transform: uppercase;
+      color: var(--ink-muted); text-decoration: none;
+      padding: 8px 4px;
+      transition: color .25s var(--ease);
+    }
+    .navbar-contact::after {
+      content: ''; position: absolute; left: 4px; right: 4px; bottom: 5px; height: 1px;
+      background: var(--ink); transform: scaleX(0); transform-origin: left;
+      transition: transform .35s var(--ease);
+    }
+    .navbar-contact:hover { color: var(--ink); }
+    .navbar-contact:hover::after { transform: scaleX(1); }
+
+    /* ─── PAGE ───────────────────────────────────────── */
+    .page { position: relative; z-index: 2; min-height: 100svh; display: flex; flex-direction: column; align-items: center; }
+    .main { flex: 1; width: 100%; max-width: 480px; padding: 148px 24px 96px; }
+
+    /* Intro */
+    .intro { text-align: center; margin-bottom: 30px; }
+    .form-trust {
+      text-align: center; margin-bottom: 48px;
+      font-family: var(--sans); font-weight: 400;
+      font-size: 11px; letter-spacing: 0.16em; text-transform: uppercase; color: var(--ink-faint);
+    }
+    .intro-kicker {
+      font-family: var(--sans); font-weight: 400;
+      font-size: 10px; letter-spacing: 0.32em; text-transform: uppercase;
+      color: var(--ink-faint); margin-bottom: 26px;
+    }
+    .intro-heading {
+      font-family: var(--serif); font-weight: 400; font-style: italic;
+      font-size: clamp(32px, 6.4vw, 46px); line-height: 1.08; letter-spacing: -0.02em;
+      margin-bottom: 22px; color: var(--ink);
+    }
+    .intro-body {
+      font-family: var(--sans); font-weight: 400;
+      font-size: 15px; color: var(--ink-muted); line-height: 1.75; letter-spacing: 0.01em;
+    }
+
+    /* Progress */
+    .step-meta {
+      display: flex; align-items: center; justify-content: center; gap: 10px;
+      margin-top: 28px;
+      font-family: var(--sans); font-weight: 400;
+      font-size: 10px; letter-spacing: 0.22em; text-transform: uppercase; color: var(--ink-faint);
+    }
+    .step-meta .bar { width: 26px; height: 1px; background: var(--line); }
+
+    /* ─── FORM ───────────────────────────────────────── */
+    form { display: flex; flex-direction: column; gap: 44px; }
+    .field { display: flex; flex-direction: column; gap: 12px; }
+
+    label.field-label {
+      font-family: var(--sans); font-weight: 400;
+      font-size: 14px; letter-spacing: 0.005em; color: var(--ink);
+    }
+
+    input[type="text"], input[type="email"], select, textarea {
+      width: 100%; background: transparent; border: none;
+      border-bottom: 1px solid var(--line); outline: none;
+      font-family: var(--sans); font-weight: 400;
+      font-size: 17px; letter-spacing: 0.01em; color: var(--ink);
+      padding: 12px 0; border-radius: 0;
+      transition: border-color .3s var(--ease); appearance: none; -webkit-appearance: none;
+    }
+    input[type="text"]::placeholder, input[type="email"]::placeholder, textarea::placeholder {
+      color: var(--ink-faint); font-style: normal;
+    }
+    input:focus, select:focus, textarea:focus { border-bottom-color: var(--ink); }
+
+    /* Select wrapper + custom arrow */
+    .select-wrapper { position: relative; }
+    .select-wrapper::after {
+      content: ''; position: absolute; right: 2px; top: 50%; transform: translateY(-50%);
+      width: 7px; height: 7px; border-right: 1px solid var(--ink-muted); border-bottom: 1px solid var(--ink-muted);
+      transform: translateY(-65%) rotate(45deg); pointer-events: none;
+    }
+    select { cursor: pointer; }
+
+    /* Radio group */
+    .radio-group { display: flex; flex-direction: column; gap: 0; }
+    .radio-option {
+      display: flex; align-items: center; gap: 14px;
+      padding: 16px 2px; border-bottom: 1px solid var(--line-soft);
+      cursor: pointer; transition: padding-left .25s var(--ease);
+    }
+    .radio-option:first-of-type { border-top: 1px solid var(--line-soft); }
+    .radio-option:hover { padding-left: 8px; }
+    .radio-option input[type="radio"] {
+      width: 15px; height: 15px; margin: 0; flex-shrink: 0;
+      accent-color: var(--ink); cursor: pointer;
+    }
+    .radio-option span {
+      font-family: var(--sans); font-weight: 400;
+      font-size: 16px; letter-spacing: 0.01em; color: var(--ink);
+    }
+
+    /* Textarea */
+    textarea { resize: none; height: 56px; line-height: 1.6; }
+    .field-note {
+      font-family: var(--sans); font-weight: 400;
+      font-size: 11px; color: var(--ink-faint); letter-spacing: 0.04em;
+    }
+    .field-foot { display: flex; align-items: baseline; justify-content: space-between; gap: 14px; }
+    .word-counter {
+      font-family: var(--sans); font-weight: 400;
+      font-size: 11px; letter-spacing: 0.04em; color: var(--ink-faint);
+      white-space: nowrap; transition: color .3s var(--ease);
+    }
+    .word-counter.full { color: var(--ink-muted); }
+
+    /* Optional — tell us a little more */
+    .more { display: flex; flex-direction: column; }
+    .more-toggle {
+      align-self: flex-start; display: inline-flex; align-items: center; gap: 10px;
+      background: none; border: none; cursor: pointer; padding: 0;
+      font-family: var(--sans); font-weight: 400;
+      font-size: 13px; letter-spacing: 0.02em; color: var(--ink-muted);
+      transition: color .25s var(--ease);
+    }
+    .more-toggle:hover { color: var(--ink); }
+    .more-mark {
+      display: inline-flex; align-items: center; justify-content: center;
+      width: 18px; height: 18px; border: 1px solid var(--line); border-radius: 50%;
+      font-size: 13px; line-height: 1; color: var(--ink-muted);
+      transition: transform .35s var(--ease), border-color .25s var(--ease), color .25s var(--ease);
+    }
+    .more-toggle:hover .more-mark { border-color: var(--ink-muted); color: var(--ink); }
+    .more.open .more-mark { transform: rotate(45deg); }
+    .more-field {
+      overflow: hidden; max-height: 0; opacity: 0;
+      transition: max-height .5s var(--ease), opacity .4s var(--ease), margin-top .5s var(--ease);
+    }
+    .more.open .more-field { max-height: 220px; opacity: 1; margin-top: 18px; }
+    .more-field textarea { height: 84px; }
+
+    /* Disclaimer */
+    .disclaimer {
+      font-family: var(--sans); font-weight: 400;
+      font-size: 12px; color: var(--ink-muted); line-height: 1.75; letter-spacing: 0.01em;
+      padding: 22px 24px; border: 1px solid var(--line-soft); border-radius: 14px; background: var(--bg-tint);
+    }
+
+    /* Submit */
+    .submit-area { display: flex; flex-direction: column; align-items: stretch; gap: 18px; }
+    .btn-primary {
+      position: relative; overflow: hidden;
+      display: inline-flex; align-items: center; justify-content: center; gap: 12px;
+      width: 100%; padding: 19px; border-radius: 100px;
+      background: var(--ink); color: var(--bg);
+      font-family: var(--sans); font-weight: 400;
+      font-size: 12px; letter-spacing: 0.18em; text-transform: uppercase;
+      border: none; cursor: pointer;
+      transition: transform .45s var(--ease), box-shadow .45s var(--ease), opacity .3s var(--ease);
+      box-shadow: 0 1px 2px rgba(20,19,15,.18);
+    }
+    .btn-primary span { position: relative; z-index: 1; }
+    .btn-primary::before {
+      content: ''; position: absolute; inset: 0; z-index: 0; background: var(--ink-soft);
+      transform: translateY(101%); transition: transform .45s var(--ease);
+    }
+    .btn-primary:hover:not(:disabled) { transform: translateY(-2px); box-shadow: 0 14px 34px rgba(20,19,15,.18); }
+    .btn-primary:hover:not(:disabled)::before { transform: translateY(0); }
+    .btn-primary:disabled { opacity: 0.42; cursor: not-allowed; }
+
+    .error-msg {
+      font-family: var(--sans); font-weight: 400;
+      font-size: 12px; color: #b4341f; letter-spacing: 0.02em;
+      display: none; text-align: center;
+    }
+
+    /* ─── FOOTER ─────────────────────────────────────── */
+    .footer { width: 100%; border-top: 1px solid var(--line-soft); padding: 40px 24px; }
+    .footer-inner { max-width: 640px; margin: 0 auto; display: flex; flex-direction: column; align-items: center; gap: 18px; }
+    .footer-trust { font-family: var(--sans); font-weight: 400; font-size: 11px; letter-spacing: 0.05em; color: var(--ink-muted); }
+    .footer-links { display: flex; align-items: center; flex-wrap: wrap; justify-content: center; gap: 10px 22px; }
+    .footer-link {
+      font-family: var(--sans); font-weight: 400;
+      font-size: 10px; letter-spacing: 0.16em; text-transform: uppercase;
+      color: var(--ink-muted); text-decoration: none; transition: color .25s var(--ease);
+    }
+    .footer-link:hover { color: var(--ink); }
+    .footer-x { display: inline-flex; align-items: center; gap: 7px; }
+    .x-icon { width: 9px; height: 9px; fill: currentColor; display: block; }
+    .footer-sep { color: var(--line); font-size: 10px; }
+    .footer-copy {
+      font-family: var(--sans); font-weight: 400;
+      font-size: 10px; letter-spacing: 0.16em; text-transform: uppercase; color: var(--ink-faint);
+    }
+
+    /* ─── REVEAL ─────────────────────────────────────── */
+    [data-reveal] { opacity: 0; transform: translateY(18px); transition: opacity .9s var(--ease), transform .9s var(--ease); }
+    [data-reveal].in { opacity: 1; transform: none; }
+
+    @media (max-width: 600px) {
+      .navbar { top: 12px; left: 12px; right: 12px; }
+      .navbar-inner { padding: 11px 12px 11px 18px; }
+      .navbar-contact { padding: 8px 13px; font-size: 10px; }
+      .main { padding-top: 120px; }
+      .intro { margin-bottom: 26px; }
+      .form-trust { margin-bottom: 40px; }
+      form { gap: 40px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      [data-reveal] { opacity: 1 !important; transform: none !important; transition: none !important; }
+      .btn-primary, .btn-primary::before { transition: none !important; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="grain" aria-hidden="true"></div>
+
+  <!-- ── NAVBAR ───────────────────────────────────── -->
+  <nav class="navbar" id="navbar" role="navigation">
+    <div class="navbar-inner">
+      <a href="index.html" class="navbar-logo" aria-label="Withinly home">
+        <img src="withinly logo.svg" alt="Withinly" />
+      </a>
+      <a href="index.html" class="navbar-contact">Home</a>
+    </div>
+  </nav>
+
+  <div class="page">
+
+    <main class="main">
+
+      <div class="intro" data-reveal>
+        <p class="intro-kicker">Step one of one</p>
+        <h1 class="intro-heading">Yours doesn't<br>exist yet.</h1>
+        <p class="intro-body">
+          It will be prepared after we learn a little about you.<br>
+          Just enough to make it yours.
+        </p>
+        <div class="step-meta" aria-hidden="true">
+          <span>A few quiet questions</span>
+          <span class="bar"></span>
+          <span>Takes less than a minute</span>
+        </div>
+      </div>
+
+      <p class="form-trust" data-reveal>Prepared individually&nbsp;&nbsp;·&nbsp;&nbsp;Delivered within 12 hours</p>
+
+      <form id="unlock-form" action="https://formspree.io/f/xlgkabag" method="POST" novalidate>
+
+        <!-- Name -->
+        <div class="field" data-reveal>
+          <label class="field-label" for="name">What should we call you?</label>
+          <input type="text" id="name" name="name" placeholder="First name" autocomplete="given-name" required />
+        </div>
+
+        <!-- Age -->
+        <div class="field" data-reveal>
+          <label class="field-label" for="age">Which age range feels closest to you?</label>
+          <div class="select-wrapper">
+            <select id="age" name="age" required>
+              <option value="" disabled selected>Select your age range</option>
+              <option value="15–20">15–20</option>
+              <option value="20–25">20–25</option>
+              <option value="25–30">25–30</option>
+              <option value="30–35">30–35</option>
+              <option value="35–40">35–40</option>
+              <option value="45–50">45–50</option>
+              <option value="50–55">50–55</option>
+              <option value="55–60">55–60</option>
+              <option value="60+">60+</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Gender -->
+        <div class="field" data-reveal>
+          <label class="field-label">How do you identify?</label>
+          <div class="radio-group">
+            <label class="radio-option">
+              <input type="radio" name="gender" value="Male" required />
+              <span>Male</span>
+            </label>
+            <label class="radio-option">
+              <input type="radio" name="gender" value="Female" />
+              <span>Female</span>
+            </label>
+            <label class="radio-option">
+              <input type="radio" name="gender" value="Prefer not to say" />
+              <span>Prefer not to say</span>
+            </label>
+          </div>
+        </div>
+
+        <!-- Email -->
+        <div class="field" data-reveal>
+          <label class="field-label" for="email">Email address</label>
+          <input type="email" id="email" name="email" placeholder="you@example.com" autocomplete="email" required />
+        </div>
+
+        <!-- Thought -->
+        <div class="field" data-reveal>
+          <label class="field-label" for="thought">What's on your mind?</label>
+          <textarea id="thought" name="thought" placeholder="A thought, a question, or a small challenge…" maxlength="200" required></textarea>
+          <div class="field-foot">
+            <span class="field-note">12 words are enough.</span>
+            <span class="word-counter" id="word-counter" aria-live="polite">0 of 12 words</span>
+          </div>
+        </div>
+
+        <!-- Optional — tell us a little more -->
+        <div class="more" data-reveal>
+          <button type="button" class="more-toggle" id="more-toggle" aria-expanded="false" aria-controls="more-field">
+            <span class="more-mark" aria-hidden="true">+</span>
+            <span>Want to tell us a little more?</span>
+          </button>
+          <div class="more-field" id="more-field">
+            <textarea id="context" name="context" placeholder="If you'd like, you can share a little more context." rows="3"></textarea>
+          </div>
+        </div>
+
+        <!-- Privacy -->
+        <p class="disclaimer" data-reveal>
+          Privacy first. Share only what feels comfortable. A few words are enough.
+        </p>
+
+        <!-- Submit -->
+        <div class="submit-area" data-reveal>
+          <button type="submit" class="btn-primary" id="submit-btn"><span>Create Mine</span></button>
+          <p class="error-msg" id="error-msg">Something went wrong. Please try again.</p>
+        </div>
+
+      </form>
+    </main>
+
+    <footer class="footer">
+      <div class="footer-inner">
+        <p class="footer-trust">Delivered digitally&nbsp;&nbsp;·&nbsp;&nbsp;Prepared individually</p>
+        <div class="footer-links">
+          <a href="mailto:support@withinly.co" class="footer-link">support@withinly.co</a>
+          <span class="footer-sep" aria-hidden="true">·</span>
+          <a href="https://x.com/WithinlyCO" target="_blank" rel="noopener" class="footer-link footer-x" aria-label="Withinly on X">
+            <svg class="x-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+            <span>@WithinlyCO</span>
+          </a>
+          <span class="footer-sep" aria-hidden="true">·</span>
+          <a href="usage-policy.html" class="footer-link">Usage Policy</a>
+        </div>
+        <p class="footer-copy">&copy; Withinly</p>
+      </div>
+    </footer>
+
+  </div>
+
+  <script>
+    /* Navbar scroll state */
+    (function () {
+      const nav = document.getElementById('navbar');
+      const onScroll = () => nav.classList.toggle('scrolled', window.scrollY > 12);
+      onScroll();
+      window.addEventListener('scroll', onScroll, { passive: true });
+    })();
+
+    /* Reveal choreography */
+    (function () {
+      const items = document.querySelectorAll('[data-reveal]');
+      const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      if (reduce || !('IntersectionObserver' in window)) { items.forEach(el => el.classList.add('in')); return; }
+      const io = new IntersectionObserver((entries) => {
+        entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
+      }, { threshold: 0.14, rootMargin: '0px 0px -6% 0px' });
+      items.forEach(el => io.observe(el));
+    })();
+  </script>
+
+  <script>
+    const form      = document.getElementById('unlock-form');
+    const submitBtn = document.getElementById('submit-btn');
+    const errorMsg  = document.getElementById('error-msg');
+    const thought   = document.getElementById('thought');
+    const submitLabel = submitBtn.querySelector('span');
+    const counter   = document.getElementById('word-counter');
+    const MAX_WORDS = 12;
+
+    // Only meaningful words (3+ letters) count — short connecting words are free.
+    const isMeaningful = (w) => w.replace(/[^\p{L}\p{N}]/gu, '').length >= 3;
+
+    function updateThought() {
+      const words = thought.value.trim().split(/\s+/).filter(Boolean);
+      const kept = [];
+      let count = 0;
+      for (const w of words) {
+        if (isMeaningful(w)) {
+          if (count >= MAX_WORDS) break;   // gently hold at twelve
+          count++;
+        }
+        kept.push(w);
+      }
+      const rebuilt = kept.join(' ');
+      if (rebuilt !== thought.value.trim()) {
+        thought.value = rebuilt + (/\s$/.test(thought.value) ? ' ' : '');
+      }
+      counter.textContent = count + ' of ' + MAX_WORDS + ' words';
+      counter.classList.toggle('full', count >= MAX_WORDS);
+    }
+    thought.addEventListener('input', updateThought);
+    updateThought();
+
+    // Optional — tell us a little more
+    const more = document.querySelector('.more');
+    const moreToggle = document.getElementById('more-toggle');
+    if (more && moreToggle) {
+      moreToggle.addEventListener('click', function () {
+        const open = more.classList.toggle('open');
+        moreToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+        if (open) {
+          const ctx = document.getElementById('context');
+          setTimeout(function () { if (ctx) ctx.focus(); }, 380);
+        }
+      });
+    }
+
+    // Submission
+    form.addEventListener('submit', async function (e) {
+      e.preventDefault();
+      errorMsg.style.display = 'none';
+
+      const name   = form.querySelector('[name="name"]').value.trim();
+      const age    = form.querySelector('[name="age"]').value;
+      const gender = form.querySelector('[name="gender"]:checked');
+      const email  = form.querySelector('[name="email"]').value.trim();
+      const msg    = form.querySelector('[name="thought"]').value.trim();
+
+      if (!name || !age || !gender || !email || !msg) return;
+
+      submitBtn.disabled    = true;
+      submitLabel.textContent = 'Preparing…';
+
+      try {
+        const res = await fetch(form.action, {
+          method: 'POST',
+          body: new FormData(form),
+          headers: { 'Accept': 'application/json' }
+        });
+        if (res.ok) {
+          window.location.href = 'preparing.html';
+        } else {
+          throw new Error();
+        }
+      } catch {
+        submitBtn.disabled    = false;
+        submitLabel.textContent = 'Create Mine';
+        errorMsg.style.display = 'block';
+      }
+    });
+  </script>
+</body>
+</html>

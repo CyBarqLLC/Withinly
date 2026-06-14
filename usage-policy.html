@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#faf9f6" />
+  <title>Usage Policy — Withinly</title>
+  <meta name="description" content="What Withinly is, how it works, and what you can expect when you place an order. Transparency that builds trust." />
+  <meta name="author" content="Withinly" />
+  <meta name="robots" content="index, follow" />
+  <link rel="canonical" href="https://withinly.co/usage-policy.html" />
+  <link rel="icon" type="image/svg+xml" href="favicon withinly.svg" />
+
+  <!-- Open Graph -->
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="Withinly" />
+  <meta property="og:title" content="Usage Policy — Withinly" />
+  <meta property="og:description" content="What Withinly is, how it works, and what you can expect when you place an order." />
+  <meta property="og:url" content="https://withinly.co/usage-policy.html" />
+  <meta property="og:image" content="https://withinly.co/og-image.png" />
+  <meta property="og:locale" content="en_US" />
+
+  <!-- Twitter -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:site" content="@WithinlyCO" />
+  <meta name="twitter:title" content="Usage Policy — Withinly" />
+  <meta name="twitter:description" content="What Withinly is, how it works, and what you can expect when you place an order." />
+  <meta name="twitter:image" content="https://withinly.co/og-image.png" />
+  <style>
+    /* ─── FONTS ─────────────────────────────────────── */
+    @font-face {
+      font-family: 'Instrument Serif';
+      src: url('InstrumentSerif-Regular.ttf') format('truetype');
+      font-weight: 400; font-style: normal; font-display: swap;
+    }
+    @font-face {
+      font-family: 'Instrument Serif';
+      src: url('InstrumentSerif-Italic.ttf') format('truetype');
+      font-weight: 400; font-style: italic; font-display: swap;
+    }
+    @font-face {
+      font-family: 'FFF Acid Grotesk';
+      src: url('FFF-AcidGrotesk-UltraLight-TRIAL.otf') format('opentype');
+      font-weight: 100; font-style: normal; font-display: swap;
+    }
+    @font-face {
+      font-family: 'FFF Acid Grotesk';
+      src: url('FFF-AcidGrotesk-ExtraLight-TRIAL.otf') format('opentype');
+      font-weight: 200; font-style: normal; font-display: swap;
+    }
+    @font-face {
+      font-family: 'FFF Acid Grotesk';
+      src: url('FFF-AcidGrotesk-Normal-TRIAL.otf') format('opentype');
+      font-weight: 400; font-style: normal; font-display: swap;
+    }
+    @font-face {
+      font-family: 'FFF Acid Grotesk';
+      src: url('FFF-AcidGrotesk-Medium-TRIAL.otf') format('opentype');
+      font-weight: 500; font-style: normal; font-display: swap;
+    }
+
+    /* ─── TOKENS ─────────────────────────────────────── */
+    :root {
+      --bg:#faf9f6; --bg-tint:#f4f2ec;
+      --ink:#14130f; --ink-soft:#34322c; --ink-muted:#6c685f; --ink-faint:#a39e93;
+      --line:#e6e2d8; --line-soft:#efece3;
+      --serif:'Instrument Serif',Georgia,serif;
+      --sans:'FFF Acid Grotesk',-apple-system,BlinkMacSystemFont,sans-serif;
+      --ease:cubic-bezier(.22,.61,.36,1);
+    }
+
+    /* ─── RESET ──────────────────────────────────────── */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { -webkit-text-size-adjust: 100%; }
+    body {
+      background: var(--bg); color: var(--ink);
+      font-family: var(--sans); font-weight: 200;
+      -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale;
+      overflow-x: hidden; text-rendering: optimizeLegibility;
+    }
+    ::selection { background: var(--ink); color: var(--bg); }
+
+    .grain {
+      position: fixed; inset: 0; z-index: 1; pointer-events: none;
+      opacity: .035; mix-blend-mode: multiply;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    }
+
+    /* ─── NAVBAR ─────────────────────────────────────── */
+    .navbar {
+      position: fixed; top: 18px; left: 18px; right: 18px; z-index: 100;
+      background: rgba(250,249,246,0.6);
+      backdrop-filter: blur(18px) saturate(160%); -webkit-backdrop-filter: blur(18px) saturate(160%);
+      border: 1px solid rgba(20,19,15,0.06); border-radius: 100px;
+      transition: background .4s var(--ease), box-shadow .4s var(--ease), border-color .4s var(--ease);
+    }
+    .navbar.scrolled { background: rgba(250,249,246,0.82); box-shadow: 0 8px 30px rgba(20,19,15,0.05); border-color: rgba(20,19,15,0.08); }
+    .navbar-inner { display: flex; align-items: center; justify-content: space-between; padding: 13px 14px 13px 22px; }
+    .navbar-logo img { height: 48px; width: auto; display: block; }
+    .navbar-contact {
+      position: relative;
+      font-family: var(--sans); font-weight: 400;
+      font-size: 11px; letter-spacing: 0.22em; text-transform: uppercase;
+      color: var(--ink-muted); text-decoration: none;
+      padding: 8px 4px;
+      transition: color .25s var(--ease);
+    }
+    .navbar-contact::after {
+      content: ''; position: absolute; left: 4px; right: 4px; bottom: 5px; height: 1px;
+      background: var(--ink); transform: scaleX(0); transform-origin: left;
+      transition: transform .35s var(--ease);
+    }
+    .navbar-contact:hover { color: var(--ink); }
+    .navbar-contact:hover::after { transform: scaleX(1); }
+
+    /* ─── PAGE ───────────────────────────────────────── */
+    .page { position: relative; z-index: 2; min-height: 100svh; display: flex; flex-direction: column; align-items: center; }
+    .main { flex: 1; width: 100%; max-width: 660px; padding: 156px 24px 104px; }
+
+    /* Page header */
+    .page-header { margin-bottom: 80px; }
+    .page-kicker {
+      font-family: var(--sans); font-weight: 400;
+      font-size: 10px; letter-spacing: 0.3em; text-transform: uppercase;
+      color: var(--ink-faint); margin-bottom: 26px;
+    }
+    .page-title {
+      font-family: var(--serif); font-weight: 400; font-style: italic;
+      font-size: clamp(40px, 8vw, 68px); line-height: 1.0; letter-spacing: -0.025em;
+      color: var(--ink); margin-bottom: 28px;
+    }
+    .page-intro {
+      font-family: var(--serif); font-weight: 400; font-style: italic;
+      font-size: clamp(19px, 3vw, 24px); line-height: 1.5; letter-spacing: -0.01em;
+      color: var(--ink-soft); max-width: 32ch;
+    }
+
+    /* Sections */
+    .policy-section {
+      display: grid; grid-template-columns: 64px 1fr; gap: 32px;
+      padding: 52px 0; border-top: 1px solid var(--line);
+    }
+    .policy-section:first-of-type { border-top: none; padding-top: 0; }
+
+    .section-num {
+      font-family: var(--serif); font-weight: 400; font-style: italic;
+      font-size: 22px; color: var(--ink-faint); line-height: 1.2;
+    }
+    .section-body-wrap { display: flex; flex-direction: column; }
+
+    .section-heading {
+      font-family: var(--serif); font-weight: 400; font-style: italic;
+      font-size: clamp(24px, 4vw, 32px); line-height: 1.18; letter-spacing: -0.015em;
+      color: var(--ink); margin-bottom: 22px;
+    }
+
+    .policy-body {
+      font-family: var(--sans); font-weight: 400;
+      font-size: 16px; line-height: 1.85; letter-spacing: 0.01em; color: var(--ink-soft);
+    }
+    .policy-body p + p { margin-top: 16px; }
+
+    /* Clarification block */
+    .clarification {
+      margin-top: 28px; padding: 28px 30px;
+      border: 1px solid var(--line); border-radius: 16px; background: var(--bg-tint);
+    }
+    .clarification-heading {
+      font-family: var(--sans); font-weight: 400;
+      font-size: 10px; letter-spacing: 0.18em; text-transform: uppercase;
+      color: var(--ink-muted); margin-bottom: 18px;
+    }
+    .clarification ul { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 12px; }
+    .clarification ul li {
+      font-family: var(--sans); font-weight: 400;
+      font-size: 15px; letter-spacing: 0.01em; color: var(--ink-soft);
+      display: flex; align-items: baseline; gap: 12px; line-height: 1.6;
+    }
+    .clarification ul li::before { content: '—'; color: var(--ink-faint); flex-shrink: 0; }
+
+    /* Contact block */
+    .contact-block {
+      margin-top: 72px; padding-top: 48px; border-top: 1px solid var(--line);
+      display: flex; flex-direction: column; gap: 14px;
+    }
+    .contact-block p {
+      font-family: var(--sans); font-weight: 400;
+      font-size: 15px; letter-spacing: 0.01em; color: var(--ink-muted); line-height: 1.7;
+    }
+    .contact-block a {
+      color: var(--ink); text-decoration: none;
+      border-bottom: 1px solid var(--line); transition: border-color .25s var(--ease);
+    }
+    .contact-block a:hover { border-bottom-color: var(--ink); }
+    .last-updated {
+      font-family: var(--sans); font-weight: 400;
+      font-size: 10px; letter-spacing: 0.16em; text-transform: uppercase; color: var(--ink-faint); margin-top: 8px;
+    }
+
+    /* ─── FOOTER ─────────────────────────────────────── */
+    .footer { width: 100%; border-top: 1px solid var(--line-soft); padding: 40px 24px; }
+    .footer-inner { max-width: 640px; margin: 0 auto; display: flex; flex-direction: column; align-items: center; gap: 18px; }
+    .footer-trust { font-family: var(--sans); font-weight: 400; font-size: 11px; letter-spacing: 0.05em; color: var(--ink-muted); }
+    .footer-links { display: flex; align-items: center; flex-wrap: wrap; justify-content: center; gap: 10px 22px; }
+    .footer-link {
+      font-family: var(--sans); font-weight: 400;
+      font-size: 10px; letter-spacing: 0.16em; text-transform: uppercase;
+      color: var(--ink-muted); text-decoration: none; transition: color .25s var(--ease);
+    }
+    .footer-link:hover { color: var(--ink); }
+    .footer-x { display: inline-flex; align-items: center; gap: 7px; }
+    .x-icon { width: 9px; height: 9px; fill: currentColor; display: block; }
+    .footer-sep { color: var(--line); font-size: 10px; }
+    .footer-copy {
+      font-family: var(--sans); font-weight: 400;
+      font-size: 10px; letter-spacing: 0.16em; text-transform: uppercase; color: var(--ink-faint);
+    }
+
+    /* ─── REVEAL ─────────────────────────────────────── */
+    [data-reveal] { opacity: 0; transform: translateY(18px); transition: opacity .9s var(--ease), transform .9s var(--ease); }
+    [data-reveal].in { opacity: 1; transform: none; }
+
+    @media (max-width: 600px) {
+      .navbar { top: 12px; left: 12px; right: 12px; }
+      .navbar-inner { padding: 11px 12px 11px 18px; }
+      .navbar-contact { padding: 8px 13px; font-size: 10px; }
+      .main { padding-top: 120px; }
+      .page-header { margin-bottom: 56px; }
+      .policy-section { grid-template-columns: 1fr; gap: 16px; padding: 44px 0; }
+      .section-num { font-size: 18px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      [data-reveal] { opacity: 1 !important; transform: none !important; transition: none !important; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="grain" aria-hidden="true"></div>
+
+  <!-- ── NAVBAR ───────────────────────────────────── -->
+  <nav class="navbar" id="navbar" role="navigation">
+    <div class="navbar-inner">
+      <a href="index.html" class="navbar-logo" aria-label="Withinly home">
+        <img src="withinly logo.svg" alt="Withinly" />
+      </a>
+      <a href="https://buy.stripe.com/dRm28sfae9RC7zEeEq9fW08" target="_blank" rel="noopener" class="navbar-contact">Unlock</a>
+    </div>
+  </nav>
+
+  <div class="page">
+
+    <main class="main">
+
+      <!-- Page Header -->
+      <div class="page-header" data-reveal>
+        <p class="page-kicker">Transparency</p>
+        <h1 class="page-title">Usage Policy</h1>
+        <p class="page-intro">
+          This page explains what Withinly is, how it works,
+          and what you can expect when you place an order. We believe transparency builds trust.
+        </p>
+      </div>
+
+      <!-- Section 1 -->
+      <div class="policy-section" data-reveal>
+        <p class="section-num">01</p>
+        <div class="section-body-wrap">
+          <h2 class="section-heading">What Withinly is.</h2>
+          <div class="policy-body">
+            <p>
+              Withinly is a real digital experience. Every order results in a
+              personally prepared digital product delivered directly to the
+              customer. The purpose is to create something thoughtful, personal,
+              and meaningful — something prepared specifically for one person at
+              one moment in time.
+            </p>
+            <p>
+              The goal of every Withinly is to surprise, inspire, encourage
+              reflection, or positively influence the day of the person who
+              receives it. The content is shaped by what the customer shares
+              at the time of ordering.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Section 2 -->
+      <div class="policy-section" data-reveal>
+        <p class="section-num">02</p>
+        <div class="section-body-wrap">
+          <h2 class="section-heading">What Withinly is not.</h2>
+          <div class="policy-body">
+            <p>
+              Withinly is not a game, a lottery, a contest, or any form of
+              chance-based product. Every customer receives a delivered product.
+              Nothing about that outcome is determined by luck, chance, or
+              randomness.
+            </p>
+          </div>
+          <div class="clarification">
+            <p class="clarification-heading">Withinly is not any of the following</p>
+            <ul>
+              <li>Gambling or betting of any kind</li>
+              <li>A mystery box or surprise package</li>
+              <li>A game of chance</li>
+              <li>A sweepstakes or competition</li>
+              <li>A lottery or prize draw</li>
+              <li>A random or unpredictable delivery</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <!-- Section 3 -->
+      <div class="policy-section" data-reveal>
+        <p class="section-num">03</p>
+        <div class="section-body-wrap">
+          <h2 class="section-heading">What every customer receives.</h2>
+          <div class="policy-body">
+            <p>
+              Every purchase results in a delivered digital product. There are no
+              prizes. There are no rewards. There are no random monetary outcomes
+              of any kind. Every customer who places an order receives something
+              prepared for them individually.
+            </p>
+            <p>
+              The digital product is not disclosed in advance — it is shaped by
+              what the customer shares and prepared with care after the order is
+              placed. It will be delivered within 12 hours of ordering.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Section 4 -->
+      <div class="policy-section" data-reveal>
+        <p class="section-num">04</p>
+        <div class="section-body-wrap">
+          <h2 class="section-heading">How every Withinly is made.</h2>
+          <div class="policy-body">
+            <p>
+              Every Withinly is prepared individually, by hand, by a person.
+              Each one is shaped with human attention and care — never
+              mass-produced, and never repeated.
+            </p>
+            <p>
+              Each delivery is unique. It is made once, for one person, and
+              not reproduced or redistributed.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Contact -->
+      <div class="contact-block" data-reveal>
+        <p>
+          Questions about this policy or your order?<br>
+          Reach us at <a href="mailto:support@withinly.co">support@withinly.co</a>
+        </p>
+        <p class="last-updated">Last updated: 2025</p>
+      </div>
+
+    </main>
+
+    <footer class="footer">
+      <div class="footer-inner">
+        <p class="footer-trust">Delivered digitally&nbsp;&nbsp;·&nbsp;&nbsp;Prepared individually</p>
+        <div class="footer-links">
+          <a href="mailto:support@withinly.co" class="footer-link">support@withinly.co</a>
+          <span class="footer-sep" aria-hidden="true">·</span>
+          <a href="https://x.com/WithinlyCO" target="_blank" rel="noopener" class="footer-link footer-x" aria-label="Withinly on X">
+            <svg class="x-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+            <span>@WithinlyCO</span>
+          </a>
+          <span class="footer-sep" aria-hidden="true">·</span>
+          <a href="usage-policy.html" class="footer-link">Usage Policy</a>
+        </div>
+        <p class="footer-copy">&copy; Withinly</p>
+      </div>
+    </footer>
+
+  </div>
+
+  <script>
+    (function () {
+      const nav = document.getElementById('navbar');
+      const onScroll = () => nav.classList.toggle('scrolled', window.scrollY > 12);
+      onScroll();
+      window.addEventListener('scroll', onScroll, { passive: true });
+    })();
+    (function () {
+      const items = document.querySelectorAll('[data-reveal]');
+      const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      if (reduce || !('IntersectionObserver' in window)) { items.forEach(el => el.classList.add('in')); return; }
+      const io = new IntersectionObserver((entries) => {
+        entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
+      }, { threshold: 0.12, rootMargin: '0px 0px -6% 0px' });
+      items.forEach(el => io.observe(el));
+    })();
+  </script>
+
+</body>
+</html>
